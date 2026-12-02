@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { BackButton } from '@/components/back-button'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import WhatsAppButton from '@/components/whatsapp-button'
@@ -37,7 +38,11 @@ export default function BentoSizeGuidePage() {
         <Breadcrumb items={[{ label: 'עוגות מעוצבות', href: '/category/cakes' }, { label: 'עוגות בנטו', href: '/gallery/bento-cakes' }, { label: 'מדריך גדלים' }]} />
 
         {/* Header */}
-        <section className="bg-secondary py-14 px-6">
+        <section className="relative bg-secondary py-14 px-6">
+          {/* כפתור חזור – כמו בשאר העמודים */}
+          <div className="absolute right-4 top-4 z-20">
+            <BackButton variant="icon" />
+          </div>
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-brand font-medium tracking-widest uppercase text-sm mb-3">
             </p>

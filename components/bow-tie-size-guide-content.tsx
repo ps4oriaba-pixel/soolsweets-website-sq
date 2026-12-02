@@ -1,5 +1,7 @@
 'use client'
 
+import { BackButton } from '@/components/back-button'
+
 interface SizeRow {
   guests: string
   size: string
@@ -24,7 +26,11 @@ export default function BowTieSizeGuideContent() {
   return (
     <>
       {/* Header */}
-      <section className="bg-secondary py-14 px-6">
+      <section className="relative bg-secondary py-14 px-6">
+        {/* כפתור חזור – כמו בשאר העמודים */}
+        <div className="absolute right-4 top-4 z-20">
+          <BackButton variant="icon" />
+        </div>
         <div className="max-w-3xl mx-auto text-center">
           <p className="text-brand font-medium tracking-widest uppercase text-sm mb-3">
           </p>
