@@ -144,3 +144,28 @@
   .marquee-track { animation: none; }
   .marquee { overflow-x: auto; }
 }
+
+/* עמודי פרטיות ונגישות – טקסט קריא עם רווחים ברורים */
+.legal-content h2 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.legal-content p {
+  margin-bottom: 1rem;
+}
+.legal-content ul {
+  margin-bottom: 1rem;
+  padding-inline-start: 1.5rem;
+  list-style: disc;
+}
+.legal-content li {
+  margin-bottom: 0.4rem;
+}
+.legal-content a {
+  color: var(--color-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
