@@ -16,5 +16,10 @@ function walk(dir) {
   }
 }
 walk(SRC)
+import { readFileSync } from 'node:fs'
+for (const h of JSON.parse(readFileSync('lib/hero-images.json', 'utf8'))) {
+  const rel = h.replace('/images/', '').slice(0, -extname(h).length)
+  if (!existsSync(join('public/img-v/1440', rel + '.webp'))) missing.push(`1440/${rel}`)
+}
 if (missing.length) { console.error(`Missing ${missing.length} variants, e.g.:\n` + missing.slice(0, 10).join('\n')); process.exit(1) }
 console.log('All image variants present')

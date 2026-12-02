@@ -15,6 +15,9 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'public', 'images')
 OUT = os.path.join(ROOT, 'public', 'img-v')
 WIDTHS = [480, 960]
+HERO_WIDTH = 1440  # extra variant only for hero images listed in lib/hero-images.json
+import json
+HEROES = set(json.load(open(os.path.join(ROOT, 'lib', 'hero-images.json'), encoding='utf-8')))
 EXTS = ('.webp', '.png', '.jpg', '.jpeg')
 
 made = skipped = 0
@@ -25,7 +28,8 @@ for dirpath, _, files in os.walk(SRC):
         sp = os.path.join(dirpath, f)
         rel = os.path.splitext(os.path.relpath(sp, SRC))[0]
         im = None
-        for w in WIDTHS:
+        is_hero = ('/images/' + os.path.relpath(sp, SRC).replace(os.sep, '/')) in HEROES
+        for w in WIDTHS + ([HERO_WIDTH] if is_hero else []):
             op = os.path.join(OUT, str(w), rel + '.webp')
             if os.path.exists(op) and os.path.getmtime(op) >= os.path.getmtime(sp):
                 skipped += 1
@@ -40,6 +44,6 @@ for dirpath, _, files in os.walk(SRC):
             nh = max(1, round(oh * nw / ow))
             out = im.resize((nw, nh), Image.LANCZOS) if nw != ow else im
             os.makedirs(os.path.dirname(op), exist_ok=True)
-            out.save(op, 'WEBP', quality=80, method=4)
+            out.save(op, 'WEBP', quality=(90 if w == HERO_WIDTH else 80), method=4)
             made += 1
 print(f'made {made}, up to date {skipped}')
