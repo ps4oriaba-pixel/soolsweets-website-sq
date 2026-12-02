@@ -61,13 +61,13 @@ export default function Navbar() {
   const [expanded, setExpanded] = useState<string | null>(null)
 
   return (
-    <header className="fixed top-0 right-0 left-0 z-50 backdrop-blur-sm border-b border-border" style={{ backgroundColor: 'rgba(251,218,212,0.96)' }}>
+    <header className="fixed top-0 right-0 left-0 z-50 w-full max-w-[100vw] overflow-x-clip backdrop-blur-sm border-b border-border" style={{ backgroundColor: 'rgba(251,218,212,0.96)' }}>
       {/* Use flex-row-reverse so logo sits on left visually while RTL nav is on right */}
-      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-row-reverse items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 py-3 flex flex-row-reverse items-center justify-between gap-1 min-w-0">
         {/* Logo */}
-        <Link href="/" className="shrink-0" style={{ direction: 'ltr' }}>
+        <Link href="/" className="min-w-0 shrink" style={{ direction: 'ltr' }}>
           <span
-            className="font-logo italic font-bold leading-tight whitespace-nowrap text-[2.5rem] min-[400px]:text-[3.2rem]"
+            className="font-logo italic font-bold leading-tight whitespace-nowrap text-[clamp(2rem,10vw,2.5rem)] min-[400px]:text-[clamp(2.5rem,11vw,3.2rem)]"
             style={{ color: '#E8857A', letterSpacing: '0.02em' }}
           >
             SoolSweets

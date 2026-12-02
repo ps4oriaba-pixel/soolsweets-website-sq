@@ -107,9 +107,19 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  @supports (overflow-x: clip) {
+    html,
+    body {
+      overflow-x: clip;
+    }
+  }
   body {
     @apply bg-background text-foreground;
-    overflow-x: hidden;
     direction: rtl;
     font-family: 'Assistant', 'Arial Hebrew', Arial, sans-serif;
   }
