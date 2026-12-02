@@ -39,7 +39,7 @@ export default function BentoSizeGuidePage() {
         {/* Header */}
         <section className="bg-secondary py-14 px-6">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-brand font-medium tracking-widest uppercase text-sm mb-3">
             </p>
             <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground text-balance mb-4">
               מדריך לבחירת גודל העוגה
@@ -71,7 +71,7 @@ export default function BentoSizeGuidePage() {
                     <td className="px-3 py-3 font-bold text-foreground whitespace-normal break-words align-top border-t border-border">
                       {row.servings}
                     </td>
-                    <td className="px-3 py-3 font-semibold text-primary whitespace-normal break-words align-top border-t border-border">
+                    <td className="px-3 py-3 font-semibold text-brand whitespace-normal break-words align-top border-t border-border">
                       {row.size}
                     </td>
                   </tr>
@@ -84,7 +84,7 @@ export default function BentoSizeGuidePage() {
           </p>
 
           <p className="text-center text-sm text-muted-foreground mt-4 leading-relaxed">
-            <span className="text-primary font-semibold">*</span> כל הגדלים המוצעים מתאימים לעוגה עגולה.
+            <span className="text-brand font-semibold">*</span> כל הגדלים המוצעים מתאימים לעוגה עגולה.
           </p>
         </section>
 

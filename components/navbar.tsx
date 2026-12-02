@@ -83,7 +83,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-sm text-foreground hover:text-primary transition-colors duration-200 font-medium whitespace-nowrap"
+              className="text-sm text-foreground hover:text-brand transition-colors duration-200 font-medium whitespace-nowrap"
             >
               {link.label}
             </Link>
@@ -130,7 +130,7 @@ export default function Navbar() {
                   </button>
                   <Link
                     href={link.href}
-                    className="text-base text-foreground hover:text-primary transition-colors font-medium py-1.5"
+                    className="text-base text-foreground hover:text-brand transition-colors font-medium py-1.5"
                     onClick={() => setOpen(false)}
                   >
                     {link.label}
@@ -142,7 +142,7 @@ export default function Navbar() {
                       <Link
                         key={item.href}
                         href={item.href}
-                        className="text-sm text-foreground/75 hover:text-primary transition-colors py-1.5"
+                        className="text-sm text-foreground/75 hover:text-brand transition-colors py-1.5"
                         onClick={() => setOpen(false)}
                       >
                         {item.label}
@@ -155,7 +155,7 @@ export default function Navbar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-base text-foreground hover:text-primary transition-colors font-medium py-1.5"
+                className="text-base text-foreground hover:text-brand transition-colors font-medium py-1.5"
                 onClick={() => setOpen(false)}
               >
                 {link.label}

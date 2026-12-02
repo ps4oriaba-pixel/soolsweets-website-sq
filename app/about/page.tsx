@@ -34,7 +34,7 @@ export default function AboutPage() {
             </div>
             {/* בנייד: כיתוב בראש התמונה */}
             <div className="absolute inset-x-0 top-0 z-10 px-5 pt-16 text-right md:hidden">
-              <p className="inline-block rounded-full bg-white/80 px-4 py-1.5 text-base font-bold tracking-[0.14em] text-[#E8857A]">
+              <p className="inline-block rounded-full bg-white/80 px-4 py-1.5 text-base font-bold tracking-[0.14em] text-[#A63B30]">
                 הכירו אותי
               </p>
               <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.1] text-white [-webkit-text-stroke:1px_#E8857A] [paint-order:stroke_fill] [text-shadow:0_2px_10px_rgba(232,133,122,0.35)]">
@@ -75,7 +75,7 @@ export default function AboutPage() {
             {/* Text */}
             <div className="md:w-3/5 flex flex-col gap-6">
               <div>
-                <p className="text-primary font-medium tracking-widest uppercase text-sm mb-2">
+                <p className="text-brand font-medium tracking-widest uppercase text-sm mb-2">
                   הכירו אותי
                 </p>
                 <h2 className="font-serif text-3xl md:text-4xl font-bold text-foreground leading-tight text-balance">

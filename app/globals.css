@@ -37,6 +37,7 @@
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
+  --color-brand: #A63B30;
   --font-sans: var(--font-assistant), 'Arial Hebrew', Arial, sans-serif;
   --font-serif: var(--font-assistant), 'Arial Hebrew', Arial, sans-serif;
   --font-logo: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
@@ -53,13 +54,13 @@
   --popover: #FFF0ED;
   --popover-foreground: #1A1A1A;
   --primary: #E8857A;
-  --primary-foreground: #FFFFFF;
+  --primary-foreground: #1A1A1A;
   --secondary: #F5A89A;
   --secondary-foreground: #1A1A1A;
   --muted: #F9CEC7;
   --muted-foreground: #6B3A34;
   --accent: #E8857A;
-  --accent-foreground: #FFFFFF;
+  --accent-foreground: #1A1A1A;
   --destructive: #e53e3e;
   --border: #EBA59D;
   --input: #F5C5BE;
@@ -72,7 +73,7 @@
   --sidebar: #FFF0ED;
   --sidebar-foreground: #1A1A1A;
   --sidebar-primary: #E8857A;
-  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-primary-foreground: #1A1A1A;
   --sidebar-accent: #FBDAD4;
   --sidebar-accent-foreground: #1A1A1A;
   --sidebar-border: #EBA59D;

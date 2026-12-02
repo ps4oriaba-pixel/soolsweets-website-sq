@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import Script from 'next/script'
 import { Assistant, Cormorant_Garamond } from 'next/font/google'
 import { NavigationTracker } from '@/components/navigation-tracker'
 import FloatingWhatsApp from '@/components/floating-whatsapp'
@@ -17,6 +18,7 @@ const cormorant = Cormorant_Garamond({
   style: 'italic',
   variable: '--font-cormorant',
   display: 'swap',
+  preload: false,
 })
 
 export const metadata: Metadata = {
@@ -60,7 +62,6 @@ export default function RootLayout({
   return (
     <html lang="he" dir="rtl" className={`${assistant.variable} ${cormorant.variable} bg-background`}>
       <head>
-        <script async src="https://www.googletagmanager.com/gtag/js?id=AW-17408220155"></script>
         <script dangerouslySetInnerHTML={{ __html: gtagInline }} />
       </head>
       <body className="antialiased font-sans">
@@ -68,6 +69,7 @@ export default function RootLayout({
         {children}
         <FloatingWhatsApp />
         <WhatsAppConversion />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=AW-17408220155" strategy="lazyOnload" />
       </body>
     </html>
   )

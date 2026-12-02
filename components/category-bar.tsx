@@ -90,7 +90,7 @@ export default function CategoryBar() {
                 <Link
                   href={cat.href}
                   aria-current={isActive ? 'page' : undefined}
-                  className="inline-block px-4 py-1 text-sm font-medium text-foreground hover:text-primary transition-colors whitespace-nowrap"
+                  className="inline-block px-4 py-1 text-sm font-medium text-foreground hover:text-brand transition-colors whitespace-nowrap"
                 >
                   {cat.label}
                 </Link>

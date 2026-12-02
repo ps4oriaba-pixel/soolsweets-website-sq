@@ -64,7 +64,7 @@ export default function HeroSearch({ variant = 'dark' }: { variant?: 'dark' | 'l
     >
       <div className="relative flex items-center">
         {/* Search icon */}
-        <span           className={`absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none ${variant === 'light' ? 'text-foreground/50' : 'text-background/60'}`}>
+        <span           className={`absolute right-5 top-1/2 -translate-y-1/2 pointer-events-none ${variant === 'light' ? 'text-foreground/70' : 'text-background/60'}`}>
           <svg
             viewBox="0 0 24 24"
             fill="none"

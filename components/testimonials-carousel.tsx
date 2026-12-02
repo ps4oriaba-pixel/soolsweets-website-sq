@@ -40,7 +40,7 @@ export default function TestimonialsCarousel() {
   return (
     <section className="pt-8 pb-16 md:pt-10 md:pb-20" aria-labelledby="testimonials-heading">
       <div className="text-center px-6 mb-8 md:mb-12">
-        <p className="text-primary font-medium tracking-widest uppercase text-base mb-2">
+        <p className="text-brand font-medium tracking-widest uppercase text-base mb-2">
           לקוחות מספרים
         </p>
         <h2 id="testimonials-heading" className="font-serif text-3xl md:text-4xl font-bold text-foreground">

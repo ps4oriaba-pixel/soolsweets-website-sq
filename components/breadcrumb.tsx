@@ -24,7 +24,7 @@ export default function Breadcrumb({ items }: BreadcrumbProps) {
           </li>
           {items.map((item, index) => (
             <li key={index} className="flex items-center gap-2">
-              <span className="text-foreground/30">/</span>
+              <span className="text-foreground/60">/</span>
               {item.href ? (
                 <Link href={item.href} className="text-foreground/70 hover:text-foreground transition-colors">
                   {item.label}

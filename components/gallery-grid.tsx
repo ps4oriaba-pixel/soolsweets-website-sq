@@ -109,7 +109,7 @@ export default function GalleryGrid({ images, title }: GalleryGridProps) {
           >
             טען עוד תמונות
           </button>
-          <span className="text-foreground/50 text-xs">
+          <span className="text-foreground/70 text-xs">
             {visibleImages.length} מתוך {images.length} תמונות
           </span>
         </div>

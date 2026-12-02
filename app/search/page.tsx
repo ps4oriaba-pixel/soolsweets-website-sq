@@ -62,7 +62,7 @@ function SearchResults() {
         {/* Search header */}
         <section className="bg-secondary py-14 px-6">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-brand font-medium tracking-widest uppercase text-sm mb-3">
               חיפוש חכם
             </p>
             <h1 className="font-serif text-4xl font-bold text-foreground mb-8 text-balance">

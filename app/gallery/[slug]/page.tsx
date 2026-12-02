@@ -71,7 +71,7 @@ export default async function GalleryPage({ params }: PageProps) {
               {hasSizeGuide(slug) && (
                 <Link
                   href={getSizeGuideUrl(slug)}
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-foreground transition-colors"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-foreground transition-colors"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} className="w-4 h-4" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 3v11.25A2.25 2.25 0 006 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0118 16.5h-2.25m-7.5 0h7.5m-7.5 0l-1 3m8.5-3l1 3M9 11.25v1.5M12 9v3.75m3-6v6" />
@@ -92,9 +92,9 @@ export default async function GalleryPage({ params }: PageProps) {
               </p>
               <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-6 text-foreground font-semibold">
                 <span>כפית משוקולד</span>
-                <span className="hidden sm:inline text-primary">|</span>
+                <span className="hidden sm:inline text-brand">|</span>
                 <span>נר צבעוני</span>
-                <span className="hidden sm:inline text-primary">|</span>
+                <span className="hidden sm:inline text-brand">|</span>
                 <span>ארוז בקופסה שקופה ומרשימה</span>
               </div>
             </div>

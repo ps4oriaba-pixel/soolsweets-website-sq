@@ -19,7 +19,7 @@ const heartSizes = [
 export default function HeartSizeModal() {
   return (
     <Dialog>
-      <DialogTrigger className="text-primary font-semibold hover:underline">
+      <DialogTrigger className="text-brand font-semibold hover:underline">
         לחצו כאן
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
@@ -44,7 +44,7 @@ export default function HeartSizeModal() {
                   key={row.size}
                   className={i % 2 === 0 ? 'bg-card' : 'bg-muted/40'}
                 >
-                  <td className="px-4 py-3 font-semibold text-primary whitespace-nowrap border-t border-border">
+                  <td className="px-4 py-3 font-semibold text-brand whitespace-nowrap border-t border-border">
                     {row.size}
                   </td>
                   <td className="px-4 py-3 font-bold text-foreground whitespace-nowrap border-t border-border">

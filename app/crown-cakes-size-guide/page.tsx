@@ -35,7 +35,7 @@ export default function CrownCakesSizeGuidePage() {
         {/* Header */}
         <section className="bg-secondary py-14 px-6">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="text-primary font-medium tracking-widest uppercase text-sm mb-3">
+            <p className="text-brand font-medium tracking-widest uppercase text-sm mb-3">
             </p>
             <h1 className="font-serif text-4xl md:text-5xl font-bold text-foreground text-balance mb-4">
               מדריך לבחירת גודל העוגה
@@ -63,7 +63,7 @@ export default function CrownCakesSizeGuidePage() {
                     <td className="px-5 py-4 font-bold text-foreground whitespace-normal break-words align-top border-t border-border">
                       {row.guests}
                     </td>
-                    <td className="px-5 py-4 font-semibold text-primary whitespace-normal break-words align-top border-t border-border">
+                    <td className="px-5 py-4 font-semibold text-brand whitespace-normal break-words align-top border-t border-border">
                       {row.size}
                     </td>
                   </tr>
@@ -77,7 +77,7 @@ export default function CrownCakesSizeGuidePage() {
           </p>
 
           <p className="text-center text-sm text-muted-foreground mt-4 leading-relaxed">
-            <span className="text-primary font-semibold">*</span> כל הגדלים המוצעים מתאימים לעוגה עגולה. עבור עוגת לב&nbsp;
+            <span className="text-brand font-semibold">*</span> כל הגדלים המוצעים מתאימים לעוגה עגולה. עבור עוגת לב&nbsp;
             <HeartSizeModal />
             &nbsp;
           </p>

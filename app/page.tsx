@@ -71,7 +71,7 @@ export default function HomePage() {
               </p>
             </div>
             <div className="absolute inset-x-0 top-0 z-10 w-full px-5 pt-5 text-right md:hidden">
-              <p className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#E8857A]">
+              <p className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#A63B30]">
                 קונדיטורית בוטיק ביתית
               </p>
               <h1 className="mt-2 font-extrabold text-[1.5rem] leading-[1.1] whitespace-nowrap text-[#6B3A34] [text-shadow:0_1px_10px_rgba(255,255,255,0.75)]">
@@ -118,7 +118,7 @@ export default function HomePage() {
         {/* Categories */}
         <section id="categories" className="scroll-mt-24 max-w-6xl mx-auto px-6 pt-8 pb-10 md:pt-20 md:pb-10" aria-labelledby="categories-heading">
           <div className="text-center mb-8 md:mb-14">
-            <p className="text-primary font-bold tracking-widest uppercase text-2xl md:text-4xl mb-2">
+            <p className="text-brand font-bold tracking-widest uppercase text-2xl md:text-4xl mb-2">
               הקולקציות שלנו
             </p>
             <h2
@@ -147,11 +147,11 @@ export default function HomePage() {
                   />
                 </div>
                 <div className="p-5">
-                  <h3 className="font-serif text-xl font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="font-serif text-xl font-bold text-foreground mb-2 group-hover:text-brand transition-colors">
                     {cat.title}
                   </h3>
                   <p className="text-base text-muted-foreground leading-relaxed whitespace-pre-line">{cat.description}</p>
-                  <span className="inline-block mt-3 text-sm font-semibold text-primary uppercase tracking-wider">
+                  <span className="inline-block mt-3 text-sm font-semibold text-brand uppercase tracking-wider">
                     לקולקציה
                     &larr;
                   </span>
@@ -170,7 +170,7 @@ export default function HomePage() {
             <p className="font-serif text-[1.65rem] md:text-4xl font-bold text-foreground leading-relaxed text-balance mb-6">
               ״כל יצירה נעשית מתוך אהבה גדולה למקצוע, בדגש על חומרי גלם איכותיים. לא רק יופי, אלא גם טעם בלתי נשכח - הטעמים שעושים את ההבדל, עם העיצובים שכולם ידברו עליהם״.
             </p>
-            <p className="text-foreground/60 font-medium mb-8">— סלעית, <span dir="ltr" className="font-logo italic font-bold text-[1.25em] leading-none" style={{ color: '#E8857A', letterSpacing: '0.02em' }}>SoolSweets</span></p>
+            <p className="text-foreground/75 font-medium mb-8">— סלעית, <span dir="ltr" className="font-logo italic font-bold text-[1.25em] leading-none" style={{ color: '#E8857A', letterSpacing: '0.02em' }}>SoolSweets</span></p>
           </div>
         </section>
 
@@ -188,7 +188,7 @@ export default function HomePage() {
               />
             </div>
             <div className="md:w-1/2 p-10 flex flex-col justify-center gap-5">
-              <p className="text-primary font-medium tracking-widest uppercase text-base">
+              <p className="text-brand font-medium tracking-widest uppercase text-base">
                 חוויה מיוחדת
               </p>
               <h2 className="font-serif text-[1.35rem] sm:text-3xl font-bold text-foreground leading-tight whitespace-nowrap">
