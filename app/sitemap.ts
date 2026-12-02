@@ -16,6 +16,8 @@ const STATIC_ROUTES = [
   '/mug-cakes-size-guide',
   '/number-size-guide',
   '/rectangular-size-guide',
+  '/accessibility',
+  '/privacy',
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

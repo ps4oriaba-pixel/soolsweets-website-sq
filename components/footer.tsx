@@ -68,10 +68,27 @@ export default function Footer({ flush = false }: { flush?: boolean }) {
               זמינה להזמנות ושאלות בוואטסאפ
             </p>
           </div>
+
+          {/* מידע משפטי – הצהרת נגישות ומדיניות פרטיות */}
+          <div className="flex flex-col gap-2">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-accent-foreground mb-1">
+              מידע
+            </h3>
+            <Link href="/accessibility" className="inline-flex items-center gap-2 text-sm font-semibold text-accent-foreground underline underline-offset-4 hover:no-underline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} className="w-4 h-4" aria-hidden="true">
+                <circle cx="12" cy="4" r="2" />
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 8l7 1.5L19 8M12 9.5V14m0 0l-3 7m3-7l3 7" />
+              </svg>
+              הצהרת נגישות
+            </Link>
+            <Link href="/privacy" className="text-sm text-accent-foreground underline underline-offset-4 hover:no-underline">
+              מדיניות פרטיות
+            </Link>
+          </div>
         </div>
 
         <div className="border-t border-accent-foreground/20 mt-8 pt-6 text-right text-xs text-accent-foreground">
-          &copy; {new Date().getFullYear()} <span dir="ltr" className="font-logo italic font-bold text-[1.25em] leading-none" style={{ color: '#E8857A', letterSpacing: '0.02em' }}>SoolSweets</span>. כל הזכויות שמורות לסלעית.
+          &copy; {new Date().getFullYear()} <span dir="ltr" className="font-logo italic font-bold text-[1.25em] leading-none" style={{ color: '#FFF0ED', letterSpacing: '0.02em' }}>SoolSweets</span>. כל הזכויות שמורות לסלעית.
         </div>
       </div>
     </footer>
