@@ -3,7 +3,7 @@
 // Cloudflare has no built-in Next.js image optimizer, so instead of resizing on demand we serve
 // pre-generated WebP variants from public/img-v/<width>/... (created by
 // scripts/generate-image-variants.py). Static assets are free and unlimited on Cloudflare.
-// Requests wider than the largest variant use the original file. Anything outside /images/
+// Requests wider than the largest variant use the largest variant (never the multi-MB original: it made LCP slow on phones). Anything outside /images/
 // (e.g. remote URLs) is returned untouched.
 
 const WIDTHS = [480, 960]
@@ -13,7 +13,7 @@ export default function imageLoader({ src, width }: { src: string; width: number
   if (!src.startsWith('/images/')) return src
   const m = EXT.exec(src)
   if (!m) return src
-  const w = WIDTHS.find((x) => x >= width)
-  if (!w) return src
+  // רוחב גדול מהווריאנט הגדול ביותר (למשל נייד בצפיפות x3) – משתמשים בווריאנט הגדול ביותר ולא בקובץ המקור (PNG של 2-4MB)
+  const w = WIDTHS.find((x) => x >= width) ?? WIDTHS[WIDTHS.length - 1]
   return `/img-v/${w}${src.slice('/images'.length, src.length - m[0].length)}.webp`
 }
