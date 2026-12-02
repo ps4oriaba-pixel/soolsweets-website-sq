@@ -7,6 +7,12 @@ import { getWhatsAppMessage } from '@/lib/whatsapp-messages'
 import HeartSizeModal from '@/components/heart-size-modal'
 import Breadcrumb from '@/components/breadcrumb'
 
+export const metadata = {
+  title: 'טבלת גדלי עוגה מלבנית מעוצבת | SoolSweets',
+  description:
+    'טבלת גדלי עוגה מלבנית מעוצבת לפי מספר אורחים – לבחירת הגודל המתאים לאירוע.',
+}
+
 interface SizeRow {
   servings: string
   dimensions: string

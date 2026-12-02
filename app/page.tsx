@@ -21,7 +21,7 @@ const businessJsonLd = {
     'קונדיטוריית בוטיק ביתית: עוגות מעוצבות, עוגות בנטו, וינטג׳, מארזים מתוקים וקינוחים בעיצוב אישי. איסוף עצמי ומשלוחים בתיאום.',
   url: `${SITE_URL}/`,
   logo: `${SITE_URL}/icon-512.png`,
-  image: `${SITE_URL}/img-v/960/images/home-hero-new.webp`,
+  image: `${SITE_URL}/img-v/960/home-hero-new.webp`,
   telephone: `+${WHATSAPP_NUMBER}`,
   areaServed: ['נס ציונה', 'רחובות', 'באר יעקב', 'רמלה'].map((name) => ({ '@type': 'City', name })),
   sameAs: Object.values(socialLinks).filter(Boolean),
