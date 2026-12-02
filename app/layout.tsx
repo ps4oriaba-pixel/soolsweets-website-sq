@@ -19,6 +19,8 @@ const cormorant = Cormorant_Garamond({
   style: 'italic',
   variable: '--font-cormorant',
   display: 'swap',
+  // גופן הלוגו לא נטען מראש, כדי לא להתחרות בתמונה הראשית
+  preload: false,
 })
 
 export const metadata: Metadata = {

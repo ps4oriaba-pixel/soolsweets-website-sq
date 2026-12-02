@@ -72,7 +72,9 @@ export default function HomePage() {
               src="/images/home-hero-new.png"
               alt="עוגות ומארזים מעוצבים של SoolSweets"
               fill
-              priority
+              preload
+              loading="eager"
+              fetchPriority="high"
               quality={90}
               className="object-cover object-[28%_50%] md:object-center"
               sizes="100vw"

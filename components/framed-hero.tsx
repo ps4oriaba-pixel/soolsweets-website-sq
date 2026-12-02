@@ -43,7 +43,9 @@ export default function FramedHero({ src, alt, variant }: FramedHeroProps) {
             alt={alt}
             width={imgW}
             height={imgH}
-            priority
+            preload
+            loading="eager"
+            fetchPriority="high"
             sizes="(max-width: 768px) 90vw, 480px"
             quality={90}
             unoptimized={skip}

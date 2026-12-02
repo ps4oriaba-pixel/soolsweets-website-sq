@@ -22,7 +22,9 @@ export default function AboutPage() {
               src="/images/about-owner.png"
               alt="סלעית בסטודיו האפייה"
               fill
-              priority
+              preload
+              loading="eager"
+              fetchPriority="high"
               sizes="100vw"
               quality={90}
               className="object-cover object-top"
