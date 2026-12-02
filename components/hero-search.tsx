@@ -18,26 +18,9 @@ export default function HeroSearch({ variant = 'dark' }: { variant?: 'dark' | 'l
   const [displayedPlaceholder, setDisplayedPlaceholder] = useState('')
   const [charIndex, setCharIndex] = useState(0)
   const [isDeleting, setIsDeleting] = useState(false)
-  // אפקט ההקלדה מתחיל רק אחרי פעולה אמיתית של הגולש (נגיעה, לחיצה, מקלדת, גלילה או מיקוד בתיבה).
-  // בטעינה מוצג טקסט קבוע, כדי שטקסט שמשתנה כל הזמן לא ייחשב כ-LCP של הדף.
-  const [active, setActive] = useState(false)
-
-  useEffect(() => {
-    if (active) return
-    // הפחתת תנועה: האפקט לא פועל בכלל
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const events = ['pointerdown', 'touchstart', 'keydown', 'wheel', 'scroll'] as const
-    const start = () => {
-      setActive(true)
-      events.forEach((e) => window.removeEventListener(e, start))
-    }
-    events.forEach((e) => window.addEventListener(e, start, { passive: true }))
-    return () => events.forEach((e) => window.removeEventListener(e, start))
-  }, [active])
 
   // Typewriter effect for placeholder hints
   useEffect(() => {
-    if (!active) return
     const currentText = PLACEHOLDER_HINTS[placeholderIndex]
 
     const timeout = setTimeout(
@@ -64,7 +47,7 @@ export default function HeroSearch({ variant = 'dark' }: { variant?: 'dark' | 'l
     )
 
     return () => clearTimeout(timeout)
-  }, [active, charIndex, isDeleting, placeholderIndex])
+  }, [charIndex, isDeleting, placeholderIndex])
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -99,7 +82,6 @@ export default function HeroSearch({ variant = 'dark' }: { variant?: 'dark' | 'l
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          onFocus={() => setActive(true)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.nativeEvent.isComposing && !(e.keyCode === 229)) {
               handleSubmit(e)
