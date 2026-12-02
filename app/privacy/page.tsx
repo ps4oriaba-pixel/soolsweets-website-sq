@@ -17,8 +17,8 @@ export default function PrivacyPage() {
     >
       <h2>מי אני</h2>
       <p>
-        האתר soolsweets.com שייך לעסק {BUSINESS.name}, בבעלות {BUSINESS.owner} (להלן: &quot;העסק&quot;). העסק הוא
-        קונדיטוריה ביתית ללא חנות וללא קבלת קהל.
+        האתר soolsweets.com שייך לעסק {BUSINESS.name}, בבעלות {BUSINESS.owner}. העסק הוא קונדיטוריה ביתית ללא
+        חנות וללא קבלת קהל.
       </p>
 
       <h2>איזה מידע נאסף</h2>
@@ -49,7 +49,8 @@ export default function PrivacyPage() {
       <p>האתר משתמש בשירותים של Google:</p>
       <ul>
         <li>
-          <strong>Google Analytics</strong> – למדידת כמות הביקורים והשימוש באתר, כדי לשפר אותו.
+          <strong>Google Analytics</strong> – למדידת כמות הביקורים והשימוש באתר, כדי לשפר אותו. המדידה פועלת
+          דרך תג Google של האתר.
         </li>
         <li>
           <strong>Google Ads</strong> – למדידת יעילות הפרסום (למשל כמה פניות ב-WhatsApp הגיעו ממודעה).
@@ -76,7 +77,7 @@ export default function PrivacyPage() {
 
       <h2>עם מי המידע משותף</h2>
       <p>
-        מידע עובר רק לספקי שירות שהאתר נעזר בהם: Google (מדידה ופרסום), Cloudflare (אחסון האתר ואבטחתו) ו-Meta
+        מידע עובר רק לספקי שירות שהאתר נעזר בהם: Google (מדידה ופרסום), Cloudflare (אחסון האתר, DNS, אבטחה והפצת תוכן) ו-Meta
         (WhatsApp, כשאתם בוחרים לפנות דרכו). ייתכן שהמידע יישמר בשרתים מחוץ לישראל. מידע יימסר לגורם אחר
         רק אם החוק מחייב זאת.
       </p>
