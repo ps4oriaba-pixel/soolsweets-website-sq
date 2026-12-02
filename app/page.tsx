@@ -7,6 +7,25 @@ import WhatsAppButton from '@/components/whatsapp-button'
 import { GENERAL_MESSAGE } from '@/lib/whatsapp-messages'
 // import TestimonialsCarousel from '@/components/testimonials-carousel' // hidden for now
 import HeroSearch from '@/components/hero-search'
+import { SITE_URL } from '@/lib/site'
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp-messages'
+import { socialLinks } from '@/lib/social-links'
+
+// נתונים מובנים לגוגל: עסק ביתי ללא חנות וללא קבלת קהל, ולכן בלי כתובת ובלי שעות פתיחה
+const businessJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Bakery',
+  name: 'SoolSweets',
+  alternateName: 'המתוקים של סול',
+  description:
+    'קונדיטוריית בוטיק ביתית: עוגות מעוצבות, עוגות בנטו, וינטג׳, מארזים מתוקים וקינוחים בעיצוב אישי. איסוף עצמי ומשלוחים בתיאום.',
+  url: `${SITE_URL}/`,
+  logo: `${SITE_URL}/icon-512.png`,
+  image: `${SITE_URL}/img-v/960/images/home-hero-new.webp`,
+  telephone: `+${WHATSAPP_NUMBER}`,
+  areaServed: ['נס ציונה', 'רחובות', 'באר יעקב', 'רמלה'].map((name) => ({ '@type': 'City', name })),
+  sameAs: Object.values(socialLinks).filter(Boolean),
+}
 
 const categories = [
   {
@@ -39,6 +58,10 @@ const categories = [
 export default function HomePage() {
   return (
     <div className="min-h-screen flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd) }}
+      />
       <Navbar />
 
       <main className="flex-1 pt-20">
@@ -58,30 +81,20 @@ export default function HomePage() {
             {/* Soft overlay keeps the copy readable while preserving the photo. */}
             <div className="absolute inset-0 hidden bg-gradient-to-b from-foreground/45 via-foreground/20 to-foreground/55 md:block" />
 
-            <div className="absolute inset-x-0 top-0 z-10 mx-auto hidden w-full max-w-6xl px-6 pt-8 text-background md:block md:pt-16">
-              <p className="text-secondary font-medium tracking-widest uppercase text-xs md:text-sm mb-3 md:mb-4">
+            {/* כיתוב ראשי: אלמנט אחד (H1 יחיד) שמותאם לנייד ולמחשב בעזרת מחלקות רספונסיביות */}
+            <div className="absolute inset-x-0 top-0 z-10 mx-auto w-full max-w-6xl px-5 pt-5 text-right md:px-6 md:pt-16 md:text-background">
+              <p className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#A63B30] md:mb-4 md:block md:rounded-none md:bg-transparent md:p-0 md:text-sm md:font-medium md:tracking-widest md:uppercase md:text-secondary">
                 קונדיטורית בוטיק ביתית
               </p>
-              <h1 className="font-serif text-3xl sm:text-4xl md:text-7xl font-bold leading-tight text-balance">
-                כשטעם ואסתטיקה
-                <br />
+              <h1 className="mt-2 text-[1.5rem] font-extrabold leading-[1.1] whitespace-nowrap text-[#6B3A34] [text-shadow:0_1px_10px_rgba(255,255,255,0.75)] md:mt-0 md:text-7xl md:font-bold md:leading-tight md:whitespace-normal md:text-balance md:text-background md:[text-shadow:none]">
+                כשטעם ואסתטיקה{' '}
+                <br className="hidden md:block" />
                 נפגשים
               </h1>
-              <p className="mt-1 md:mt-2 max-w-lg text-sm sm:text-base leading-relaxed text-background/90 md:text-xl">
+              <p className="mt-0.5 max-w-[78%] text-[1.02rem] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)] md:mt-2 md:max-w-lg md:text-xl md:font-normal md:leading-relaxed md:text-background/90 md:[text-shadow:none]">
                 יצירות אפייה ביתיות מרהיבות בהתאמה<br />אישית לכל אירוע
               </p>
-            </div>
-            <div className="absolute inset-x-0 top-0 z-10 w-full px-5 pt-5 text-right md:hidden">
-              <p className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#A63B30]">
-                קונדיטורית בוטיק ביתית
-              </p>
-              <h1 className="mt-2 font-extrabold text-[1.5rem] leading-[1.1] whitespace-nowrap text-[#6B3A34] [text-shadow:0_1px_10px_rgba(255,255,255,0.75)]">
-                כשטעם ואסתטיקה נפגשים
-              </h1>
-              <p className="mt-0.5 max-w-[78%] text-[1.02rem] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)]">
-                יצירות אפייה ביתיות מרהיבות בהתאמה<br />אישית לכל אירוע
-              </p>
-              <div className="mt-1.5">
+              <div className="mt-1.5 md:hidden">
                 <WhatsAppButton compact label="הזמינו עכשיו" message={GENERAL_MESSAGE} />
               </div>
             </div>

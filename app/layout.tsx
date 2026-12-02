@@ -4,6 +4,7 @@ import { Assistant, Cormorant_Garamond } from 'next/font/google'
 import { NavigationTracker } from '@/components/navigation-tracker'
 import FloatingWhatsApp from '@/components/floating-whatsapp'
 import WhatsAppConversion from '@/components/whatsapp-conversion'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const assistant = Assistant({
@@ -22,10 +23,21 @@ const cormorant = Cormorant_Garamond({
 })
 
 export const metadata: Metadata = {
-  title: 'SoolSweets | עוגות ומארזים מעוצבים',
+  metadataBase: new URL(SITE_URL),
+  title: 'עוגות מעוצבות ומארזים מתוקים בנס ציונה | SoolSweets',
   description:
-    'קונדיטוריה ביתית בוטיק של סלעית – עוגות מעוצבות, מארזים לאירועים, קינוחים ועיצובים מיוחדים בהתאמה אישית.',
-  keywords: 'עוגות מעוצבות, קונדיטוריה ביתית, מארזים לאירועים, SoolSweets, סלעית',
+    'SoolSweets – המתוקים של סול, קונדיטוריית בוטיק בנס ציונה. עוגות מעוצבות, עוגות בנטו, וינטג׳, מארזים מתוקים וקינוחים בעיצוב אישי. איסוף עצמי ומשלוחים בתיאום.',
+  keywords: 'עוגות מעוצבות, קונדיטוריה ביתית, מארזים לאירועים, נס ציונה, SoolSweets, סלעית',
+  // כתובת קנונית לכל עמוד: הנתיב של העמוד עצמו על הדומיין הראשי
+  alternates: { canonical: './' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icon-512.png', type: 'image/png', sizes: '512x512' },
+    ],
+    apple: '/apple-icon.png',
+  },
 }
 
 export const viewport: Viewport = {

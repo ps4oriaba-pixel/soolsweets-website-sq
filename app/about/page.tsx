@@ -32,21 +32,15 @@ export default function AboutPage() {
             <div className="absolute right-4 top-4 z-20">
               <BackButton variant="icon" />
             </div>
-            {/* בנייד: כיתוב בראש התמונה */}
-            <div className="absolute inset-x-0 top-0 z-10 px-5 pt-16 text-right md:hidden">
-              <p className="inline-block rounded-full bg-white/80 px-4 py-1.5 text-base font-bold tracking-[0.14em] text-[#A63B30]">
+            {/* כיתוב: אלמנט אחד (H1 יחיד), מותאם לנייד ולמחשב */}
+            <div className="absolute inset-x-0 top-0 z-10 px-5 pt-16 text-right md:inset-0 md:flex md:flex-col md:items-center md:justify-center md:gap-3 md:px-4 md:pt-0 md:text-center">
+              <p className="inline-block rounded-full bg-white/80 px-4 py-1.5 text-base font-bold tracking-[0.14em] text-[#A63B30] md:hidden">
                 הכירו אותי
               </p>
-              <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.1] text-white [-webkit-text-stroke:1px_#E8857A] [paint-order:stroke_fill] [text-shadow:0_2px_10px_rgba(232,133,122,0.35)]">
-                קצת עליי
-              </h1>
-            </div>
-            {/* במחשב: כיתוב במרכז */}
-            <div className="absolute inset-0 hidden flex-col items-center justify-center gap-3 px-4 md:flex">
-              <p className="text-secondary text-sm font-medium tracking-widest uppercase">
+              <p className="hidden text-sm font-medium uppercase tracking-widest text-secondary md:block">
                 <span dir="ltr" className="font-logo italic font-bold text-[1.25em] leading-none" style={{ color: '#E8857A', letterSpacing: '0.02em' }}>SoolSweets</span>
               </p>
-              <h1 className="font-serif text-4xl md:text-6xl font-bold text-background text-center text-balance">
+              <h1 className="mt-3 text-[2.6rem] font-extrabold leading-[1.1] text-white [-webkit-text-stroke:1px_#E8857A] [paint-order:stroke_fill] [text-shadow:0_2px_10px_rgba(232,133,122,0.35)] md:mt-0 md:text-6xl md:font-bold md:leading-none md:text-balance md:text-background md:[-webkit-text-stroke:0] md:[text-shadow:none]">
                 קצת עליי
               </h1>
             </div>
