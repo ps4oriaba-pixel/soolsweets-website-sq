@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import Image from 'next/image'
+import FadeImage from '@/components/fade-image'
 import Link from 'next/link'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
@@ -95,7 +95,7 @@ export default function CategoryPage({
                     className="relative block w-24 sm:w-28 shrink-0 self-start overflow-hidden rounded-2xl bg-muted"
                     aria-label={`צפו בגלריה: ${product.title}`}
                   >
-                    <Image
+                    <FadeImage
                       src={product.image}
                       alt={product.title}
                       fill

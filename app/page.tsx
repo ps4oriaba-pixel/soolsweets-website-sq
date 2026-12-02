@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import FadeImage from '@/components/fade-image'
 import Link from 'next/link'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
@@ -137,7 +138,7 @@ export default function HomePage() {
                 className="group rounded-2xl overflow-hidden bg-card shadow-sm hover:shadow-lg transition-shadow duration-300"
               >
                 <div className="relative h-56 overflow-hidden">
-                  <Image
+                  <FadeImage
                     src={cat.image}
                     alt={cat.title}
                     fill
@@ -178,7 +179,7 @@ export default function HomePage() {
         <section className="max-w-6xl mx-auto px-6 py-20">
           <div className="bg-card rounded-3xl overflow-hidden flex flex-col md:flex-row items-stretch shadow-md relative">
             <div className="relative h-72 md:h-auto md:w-1/2">
-              <Image
+              <FadeImage
                 src="/images/about-owner.png"
                 alt="סדנאות אפייה של SoolSweets"
                 fill

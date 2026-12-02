@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import Image from 'next/image'
+import FadeImage from '@/components/fade-image'
 import type { GalleryImage } from '@/lib/gallery-data'
 import { getDominantRatio, shouldSkipImageOptimization } from '@/lib/image-ratios'
 
@@ -70,7 +70,7 @@ export default function GalleryGrid({ images, title }: GalleryGridProps) {
             className="group relative block w-full overflow-hidden rounded-xl md:rounded-2xl bg-muted shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={`פתח תמונה: ${img.alt}`}
           >
-            <Image
+            <FadeImage
               src={img.src}
               alt={img.alt}
               fill

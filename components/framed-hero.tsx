@@ -1,5 +1,6 @@
 import Image from 'next/image'
-import { shouldSkipImageOptimization } from '@/lib/image-ratios'
+import FadeImage from '@/components/fade-image'
+import { getImageRatio, shouldSkipImageOptimization } from '@/lib/image-ratios'
 import { BackButton } from '@/components/back-button'
 
 interface FramedHeroProps {
@@ -12,12 +13,16 @@ interface FramedHeroProps {
 // תמונה עליונה: מוצגת שלמה (בלי חיתוך) בתוך מסגרת, ומאחוריה אותה תמונה במטושטש קל.
 export default function FramedHero({ src, alt, variant }: FramedHeroProps) {
   const skip = shouldSkipImageOptimization(src)
+  // רוחב/גובה אמיתיים של התמונה, כדי שהמסגרת תשמור את הגודל הסופי שלה לפני שהתמונה נטענת
+  const [rw, rh] = getImageRatio(src).split('/').map(Number)
+  const imgW = 1200
+  const imgH = Math.round((imgW * rh) / rw)
   const maxHeight =
     variant === 'portrait' ? 'max-h-[324px] md:max-h-[480px]' : 'max-h-[210px] md:max-h-[360px]'
 
   return (
     <section className="relative overflow-hidden bg-secondary/40">
-      <Image
+      <FadeImage
         src={src}
         alt=""
         aria-hidden="true"
@@ -36,8 +41,8 @@ export default function FramedHero({ src, alt, variant }: FramedHeroProps) {
           <Image
             src={src}
             alt={alt}
-            width={1200}
-            height={1200}
+            width={imgW}
+            height={imgH}
             priority
             sizes="(max-width: 768px) 90vw, 480px"
             quality={90}
