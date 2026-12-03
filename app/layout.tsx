@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Suspense } from 'react'
 import Script from 'next/script'
 import { Assistant, Cormorant_Garamond } from 'next/font/google'
 import { NavigationTracker } from '@/components/navigation-tracker'
@@ -78,7 +79,9 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: gtagInline }} />
       </head>
       <body className="antialiased font-sans">
-        <NavigationTracker />
+        <Suspense fallback={null}>
+          <NavigationTracker />
+        </Suspense>
         {children}
         <FloatingWhatsApp />
         <WhatsAppConversion />
