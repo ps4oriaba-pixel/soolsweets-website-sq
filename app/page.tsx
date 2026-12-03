@@ -88,7 +88,7 @@ export default function HomePage() {
               <p className="inline-block rounded-full bg-white/80 px-3 py-1 text-xs font-bold tracking-[0.14em] text-[#A63B30] md:mb-4 md:block md:rounded-none md:bg-transparent md:p-0 md:text-sm md:font-medium md:tracking-widest md:uppercase md:text-secondary">
                 קונדיטורית בוטיק ביתית
               </p>
-              <h1 className="mt-2 text-[1.5rem] font-extrabold leading-[1.1] whitespace-nowrap text-[#6B3A34] [text-shadow:0_1px_10px_rgba(255,255,255,0.75)] md:mt-0 md:text-7xl md:font-bold md:leading-tight md:whitespace-normal md:text-balance md:text-background md:[text-shadow:none]">
+              <h1 className="mt-2 text-[clamp(1.2rem,6.2vw,1.5rem)] font-extrabold leading-[1.1] whitespace-nowrap text-[#6B3A34] [text-shadow:0_1px_10px_rgba(255,255,255,0.75)] md:mt-0 md:text-7xl md:font-bold md:leading-tight md:whitespace-normal md:text-balance md:text-background md:[text-shadow:none]">
                 כשטעם ואסתטיקה{' '}
                 <br className="hidden md:block" />
                 נפגשים
@@ -203,11 +203,11 @@ export default function HomePage() {
                 className="object-cover object-top"
               />
             </div>
-            <div className="md:w-1/2 p-10 flex flex-col justify-center gap-5">
+            <div className="md:w-1/2 p-6 sm:p-10 flex flex-col justify-center gap-5">
               <p className="text-brand font-medium tracking-widest uppercase text-base">
                 חוויה מיוחדת
               </p>
-              <h2 className="font-serif text-[1.35rem] sm:text-3xl font-bold text-foreground leading-tight whitespace-nowrap">
+              <h2 className="font-serif text-[1.35rem] sm:text-3xl font-bold text-foreground leading-tight text-balance">
                 סדנאות אפייה לקבוצות קטנות
               </h2>
               <p className="text-muted-foreground leading-relaxed">

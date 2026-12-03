@@ -164,6 +164,7 @@
   margin-bottom: 0.4rem;
 }
 .legal-content a {
+  overflow-wrap: anywhere;
   color: var(--color-brand);
   font-weight: 600;
   text-decoration: underline;
