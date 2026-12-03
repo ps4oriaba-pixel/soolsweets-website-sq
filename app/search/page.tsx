@@ -2,11 +2,12 @@
 
 import { useSearchParams, useRouter } from 'next/navigation'
 import { WHATSAPP_NUMBER, DIRECT_MESSAGE } from '@/lib/whatsapp-messages'
-import { useEffect, useState, Suspense } from 'react'
+import { useEffect, useRef, useState, Suspense } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
+import ImageLightbox from '@/components/image-lightbox'
 import { getImageRatio, shouldSkipImageOptimization } from '@/lib/image-ratios'
 
 
@@ -22,6 +23,33 @@ interface ApiResponse {
   total: number
 }
 
+// התוצאות ומיקום הגלילה נשמרים בדפדפן (לטאב הנוכחי בלבד), כדי שחזרה מעמוד פריט
+// תחזיר בדיוק לאותן תוצאות ולאותו מקום, בלי חיפוש מחדש.
+const CACHE_PREFIX = 'searchResults:'
+const SCROLL_PREFIX = 'searchScroll:'
+const CACHE_MAX_AGE_MS = 30 * 60 * 1000
+
+function readCache(query: string): ImageHit[] | null {
+  try {
+    const raw = window.sessionStorage.getItem(CACHE_PREFIX + query)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as { t?: number; images?: ImageHit[] }
+    if (!parsed || !Array.isArray(parsed.images) || typeof parsed.t !== 'number') return null
+    if (Date.now() - parsed.t > CACHE_MAX_AGE_MS) return null
+    return parsed.images
+  } catch {
+    return null
+  }
+}
+
+function writeCache(query: string, images: ImageHit[]) {
+  try {
+    window.sessionStorage.setItem(CACHE_PREFIX + query, JSON.stringify({ t: Date.now(), images }))
+  } catch {
+    // אחסון מלא או חסום – לא קריטי
+  }
+}
+
 function SearchResults() {
   const searchParams = useSearchParams()
   const router = useRouter()
@@ -30,9 +58,24 @@ function SearchResults() {
   const [status, setStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
   const [images, setImages] = useState<ImageHit[]>([])
   const [inputValue, setInputValue] = useState(query)
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const scrollRestored = useRef(false)
 
   useEffect(() => {
+    setInputValue(query)
+    setLightboxIndex(null)
+    scrollRestored.current = false
     if (!query.trim()) return
+
+    // חזרה לתוצאות שכבר נטענו: מציגים אותן מיד, בלי טעינה ובלי קפיצת מסך
+    const cached = readCache(query)
+    if (cached) {
+      setImages(cached)
+      setStatus('done')
+      return
+    }
+
+    let cancelled = false
     setStatus('loading')
     setImages([])
 
@@ -41,17 +84,58 @@ function SearchResults() {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     })
-      .then((r) => r.json())
-      .then((data: ApiResponse) => {
-        setImages(data.images ?? [])
-        setStatus('done')
+      .then((r) => {
+        if (!r.ok) throw new Error('search failed')
+        return r.json()
       })
-      .catch(() => setStatus('error'))
+      .then((data: ApiResponse) => {
+        if (cancelled) return
+        const found = data.images ?? []
+        setImages(found)
+        setStatus('done')
+        writeCache(query, found)
+      })
+      .catch(() => {
+        if (!cancelled) setStatus('error')
+      })
+
+    return () => {
+      cancelled = true
+    }
   }, [query])
+
+  // החזרת מיקום הגלילה אחרי שהתוצאות מוצגות (למשל אחרי חזרה מעמוד פריט)
+  useEffect(() => {
+    if (status !== 'done' || scrollRestored.current) return
+    scrollRestored.current = true
+    try {
+      const saved = window.sessionStorage.getItem(SCROLL_PREFIX + query)
+      if (!saved) return
+      window.sessionStorage.removeItem(SCROLL_PREFIX + query)
+      const y = Number(saved)
+      if (Number.isFinite(y) && y > 0) window.setTimeout(() => window.scrollTo(0, y), 80)
+    } catch {
+      // לא קריטי
+    }
+  }, [status, query])
+
+  // נשמר ברגע שעוברים מהתוצאות לעמוד פריט
+  function saveScroll() {
+    try {
+      window.sessionStorage.setItem(SCROLL_PREFIX + query, String(Math.round(window.scrollY)))
+    } catch {
+      // לא קריטי
+    }
+  }
 
   function handleSearch(e: React.FormEvent) {
     e.preventDefault()
     if (!inputValue.trim()) return
+    try {
+      window.sessionStorage.removeItem(SCROLL_PREFIX + inputValue.trim())
+    } catch {
+      // לא קריטי
+    }
     router.push(`/search?q=${encodeURIComponent(inputValue.trim())}`)
   }
 
@@ -74,7 +158,7 @@ function SearchResults() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="למשל: עוגה לחתונה אינטימית של 15 איש בסגנון וינטאג׳..."
-                className="min-w-0 w-full flex-1 rounded-full border border-border bg-background px-4 sm:px-6 py-3 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
+                className="min-w-0 w-full flex-1 rounded-full border border-border bg-background px-4 sm:px-6 py-3 text-base text-foreground placeholder:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary shadow-sm"
               />
               <button
                 type="submit"
@@ -88,7 +172,7 @@ function SearchResults() {
         </section>
 
         {/* Results */}
-        <section className="max-w-6xl mx-auto px-6 py-10">
+        <section className="max-w-6xl mx-auto px-6 py-10 min-h-[45vh]">
           {status === 'idle' && !query && (
             <p className="text-center text-muted-foreground">הזינו בקשה כדי לקבל המלצות</p>
           )}
@@ -147,18 +231,26 @@ function SearchResults() {
                       className="relative overflow-hidden rounded-xl bg-muted shadow-sm"
                       style={{ aspectRatio: getImageRatio(image.src) }}
                     >
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        fill
-                        sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                        quality={90}
-                        unoptimized={skip}
-                        loading={index < 4 ? 'eager' : 'lazy'}
-                        className={skip ? 'object-contain' : 'object-cover'}
-                      />
+                      <button
+                        type="button"
+                        onClick={() => setLightboxIndex(index)}
+                        className="absolute inset-0 block h-full w-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                        aria-label={`הגדלת תמונה: ${image.alt}`}
+                      >
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          fill
+                          sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                          quality={90}
+                          unoptimized={skip}
+                          loading={index < 4 ? 'eager' : 'lazy'}
+                          className={skip ? 'object-contain' : 'object-cover'}
+                        />
+                      </button>
                       <Link
                         href={`/gallery/${image.slug}`}
+                        onClick={saveScroll}
                         className="absolute bottom-2 left-2 max-w-[90%] truncate rounded-full bg-background/90 px-2.5 py-1 text-[11px] font-semibold text-foreground shadow-sm backdrop-blur-sm hover:bg-primary hover:text-primary-foreground transition-colors"
                       >
                         {image.title}
@@ -175,6 +267,16 @@ function SearchResults() {
           )}
         </section>
       </main>
+
+      {lightboxIndex !== null && (
+        <ImageLightbox
+          items={images}
+          index={lightboxIndex}
+          onClose={() => setLightboxIndex(null)}
+          onIndexChange={setLightboxIndex}
+          onNavigate={saveScroll}
+        />
+      )}
       <Footer />
     </div>
   )

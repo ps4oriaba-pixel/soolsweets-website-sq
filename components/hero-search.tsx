@@ -88,7 +88,7 @@ export default function HeroSearch({ variant = 'dark' }: { variant?: 'dark' | 'l
             }
           }}
           placeholder={displayedPlaceholder || 'מה תרצו להזמין?'}
-          className={`w-full rounded-full backdrop-blur-sm border pr-9 pl-24 sm:pl-40 py-3.5 sm:py-4 text-xs sm:text-sm text-right placeholder:text-xs sm:placeholder:text-sm focus:outline-none shadow-lg ${variant === 'light' ? 'bg-muted/50 border-border text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30' : 'bg-background/15 border-background/30 text-background placeholder:text-background/55 focus:ring-2 focus:ring-background/40'}`}
+          className={`w-full rounded-full backdrop-blur-sm border pr-9 pl-24 sm:pl-40 py-3.5 sm:py-4 text-base text-right placeholder:text-xs sm:placeholder:text-sm focus:outline-none shadow-lg ${variant === 'light' ? 'bg-muted/50 border-border text-foreground placeholder:text-muted-foreground focus:ring-2 focus:ring-primary/30' : 'bg-background/15 border-background/30 text-background placeholder:text-background/55 focus:ring-2 focus:ring-background/40'}`}
           aria-label="תיאור הבקשה"
         />
 

@@ -1,20 +1,25 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { usePathname } from 'next/navigation'
+import { usePathname, useSearchParams } from 'next/navigation'
 
 const STORAGE_KEY = 'navHistory'
 
+// עוקב אחרי העמודים שנצפו, כולל מחרוזת החיפוש (?q=...), כדי שכפתור "חזור"
+// יחזיר בדיוק לאותו עמוד – למשל לתוצאות חיפוש ולא לעמוד חיפוש ריק.
 export function NavigationTracker() {
   const pathname = usePathname()
-  const prevPathname = useRef<string | null>(null)
+  const searchParams = useSearchParams()
+  const search = searchParams.toString()
+  const url = search ? `${pathname}?${search}` : pathname
+  const prevUrl = useRef<string | null>(null)
 
   useEffect(() => {
     if (typeof window === 'undefined') return
 
-    // Skip if same path (e.g. re-renders)
-    if (prevPathname.current === pathname) return
-    prevPathname.current = pathname
+    // Skip if same url (e.g. re-renders)
+    if (prevUrl.current === url) return
+    prevUrl.current = url
 
     let stack: string[] = []
     try {
@@ -27,11 +32,11 @@ export function NavigationTracker() {
     const last = stack[stack.length - 1]
 
     // If navigating back (current page is second-to-last), pop the stack
-    if (stack.length >= 2 && stack[stack.length - 2] === pathname) {
+    if (stack.length >= 2 && stack[stack.length - 2] === url) {
       stack.pop()
-    } else if (last !== pathname) {
+    } else if (last !== url) {
       // Normal forward navigation — push current page
-      stack.push(pathname)
+      stack.push(url)
       // Keep stack size reasonable
       if (stack.length > 30) stack.shift()
     }
@@ -41,7 +46,7 @@ export function NavigationTracker() {
     // previousUrl is always the second-to-last entry
     const prev = stack.length >= 2 ? stack[stack.length - 2] : '/'
     window.sessionStorage.setItem('previousUrl', prev)
-  }, [pathname])
+  }, [url])
 
   return null
 }

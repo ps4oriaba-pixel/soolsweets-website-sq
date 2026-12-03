@@ -27,13 +27,13 @@ export default function HeartSizeModal() {
           <DialogTitle className="text-center">גדלים לעוגת לב</DialogTitle>
         </DialogHeader>
         <div className="overflow-x-auto rounded-lg border border-border">
-          <table className="w-full text-right border-collapse bg-card text-sm">
+          <table className="w-full table-fixed text-right border-collapse bg-card text-sm">
             <thead>
               <tr className="bg-primary text-primary-foreground">
-                <th className="px-4 py-3 font-semibold whitespace-nowrap">
+                <th className="px-3 sm:px-4 py-3 font-semibold">
                   גודל
                 </th>
-                <th className="px-4 py-3 font-semibold whitespace-nowrap">
+                <th className="px-3 sm:px-4 py-3 font-semibold">
                   כמות אנשים
                 </th>
               </tr>
@@ -44,10 +44,10 @@ export default function HeartSizeModal() {
                   key={row.size}
                   className={i % 2 === 0 ? 'bg-card' : 'bg-muted/40'}
                 >
-                  <td className="px-4 py-3 font-semibold text-brand whitespace-nowrap border-t border-border">
+                  <td className="px-3 sm:px-4 py-3 font-semibold text-brand border-t border-border">
                     {row.size}
                   </td>
-                  <td className="px-4 py-3 font-bold text-foreground whitespace-nowrap border-t border-border">
+                  <td className="px-3 sm:px-4 py-3 font-bold text-foreground border-t border-border">
                     {row.servings}
                   </td>
                 </tr>
