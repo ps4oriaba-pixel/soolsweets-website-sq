@@ -31,7 +31,7 @@ export default function ReviewsMarquee() {
       </div>
 
       <div className="marquee overflow-hidden py-6" dir="ltr">
-        <div className="marquee-track flex w-max" style={{ animationDuration: `${duration}s` }}>
+        <div className="marquee-track flex w-max" style={{ animationDuration: `${duration}s`, animationDirection: "reverse" }}>
           {[0, 1].map((copy) => (
             <ul
               key={copy}
