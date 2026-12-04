@@ -137,7 +137,8 @@
 .marquee-track {
   animation: marquee-scroll 40s linear infinite;
 }
-.marquee:hover .marquee-track {
+.marquee:hover .marquee-track,
+.marquee:active .marquee-track {
   animation-play-state: paused;
 }
 @media (prefers-reduced-motion: reduce) {

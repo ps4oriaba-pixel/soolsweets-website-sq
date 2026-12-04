@@ -5,7 +5,7 @@ import Navbar from '@/components/navbar'
 import Footer from '@/components/footer'
 import WhatsAppButton from '@/components/whatsapp-button'
 import { GENERAL_MESSAGE } from '@/lib/whatsapp-messages'
-// import TestimonialsCarousel from '@/components/testimonials-carousel' // hidden for now
+import ReviewsMarquee from '@/components/reviews-marquee'
 import HeroSearch from '@/components/hero-search'
 import { SITE_URL } from '@/lib/site'
 import { WHATSAPP_NUMBER } from '@/lib/whatsapp-messages'
@@ -177,9 +177,6 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Customer testimonials – hidden for now (component kept in components/testimonials-carousel.tsx) */}
-        {/* <TestimonialsCarousel /> */}
-
         {/* Quote Strip */}
         <section className="bg-secondary py-16 px-6">
           <div className="max-w-3xl mx-auto text-center">
@@ -219,6 +216,9 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        {/* ביקורות לקוחות מגוגל */}
+        <ReviewsMarquee />
       </main>
 
       <Footer />
