@@ -243,3 +243,9 @@ html.a11y-headings-1 body :where(h1, h2, h3, h4, h5, h6):not(.a11y-root *) {
   background-color: #fff3a0 !important;
   color: #000 !important;
 }
+
+html.a11y-focus-1 body :is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 4px solid #1a1a1a !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 7px #ffe600 !important;
+}

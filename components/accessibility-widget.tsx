@@ -22,6 +22,7 @@ type Prefs = {
   noanim: number
   links: number
   headings: number
+  focus: number
 }
 
 const DEFAULTS: Prefs = {
@@ -35,6 +36,7 @@ const DEFAULTS: Prefs = {
   noanim: 0,
   links: 0,
   headings: 0,
+  focus: 0,
 }
 
 type Option = {
@@ -108,6 +110,12 @@ const icons = {
       <path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" />
     </svg>
   ),
+  focus: (
+    <svg {...svgProps}>
+      <rect x="4" y="4" width="16" height="16" rx="3" strokeDasharray="3 2.5" />
+      <path d="m10 9 5 3-2.2.8L12 15z" fill="currentColor" />
+    </svg>
+  ),
   headings: (
     <svg {...svgProps}>
       <path d="M5 5v14M13 5v14M5 12h8M17 9l3-1.5V19" />
@@ -139,6 +147,7 @@ const SECTIONS: { title: string; options: Option[] }[] = [
     options: [
       { key: 'links', label: 'הדגש קישורים', max: 1, icon: icons.links },
       { key: 'headings', label: 'הדגש כותרות', max: 1, icon: icons.headings },
+      { key: 'focus', label: 'הדגש פוקוס מקלדת', max: 1, icon: icons.focus },
     ],
   },
 ]
@@ -245,10 +254,26 @@ export default function AccessibilityWidget() {
 
   const reset = () => update({ ...DEFAULTS }, 'כל ההתאמות אופסו')
 
-  if (hidden) return null
+  // קישור "דלג לתוכן הראשי": מוסתר חזותית ומופיע רק בלחיצת Tab
+  const skipToMain = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    const main = document.querySelector<HTMLElement>('main')
+    if (!main) return
+    main.setAttribute('tabindex', '-1')
+    main.focus()
+    main.scrollIntoView()
+  }
 
   return (
     <div className="a11y-root" dir="rtl">
+      <a
+        href="#main"
+        onClick={skipToMain}
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-[90] focus:rounded-full focus:bg-brand focus:px-5 focus:py-3 focus:text-sm focus:font-bold focus:text-white focus:outline-none focus:ring-4 focus:ring-white"
+      >
+        דלג לתוכן הראשי
+      </a>
+      {!hidden && (
       <button
         ref={triggerRef}
         type="button"
@@ -263,6 +288,7 @@ export default function AccessibilityWidget() {
           <path d="M5 8.2c0-.5.4-.9.9-.9h12.2c.5 0 .9.4.9.9s-.4.9-.9.9H14v4.1l1.9 6.3c.2.6-.2 1.2-.8 1.2-.4 0-.8-.3-.9-.7L12 14.6l-2.2 6.4c-.1.4-.5.7-.9.7-.6 0-1-.6-.8-1.2L10 13.2V9.1H5.9c-.5 0-.9-.4-.9-.9z" />
         </svg>
       </button>
+      )}
 
       <p className="sr-only" role="status" aria-live="polite">
         {announce}
