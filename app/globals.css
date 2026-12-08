@@ -171,3 +171,75 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* ===== תפריט נגישות (components/accessibility-widget.tsx) =====
+   המחלקות a11y-* מוגדרות על רכיב ה-html. אזור התפריט עצמו (.a11y-root) לא מושפע,
+   כדי שהוא יישאר קריא ושמיש בכל מצב. */
+html.a11y-text-1 { font-size: 112.5%; }
+html.a11y-text-2 { font-size: 125%; }
+html.a11y-text-3 { font-size: 150%; }
+
+html[class*='a11y-lh-'] body :where(p, li, blockquote, h1, h2, h3, h4, h5, h6, td, label, dd, dt):not(.a11y-root *) { line-height: var(--a11y-lh) !important; }
+html.a11y-lh-1 { --a11y-lh: 1.8; }
+html.a11y-lh-2 { --a11y-lh: 2.1; }
+html.a11y-lh-3 { --a11y-lh: 2.5; }
+
+html[class*='a11y-align-'] body :where(p, li, blockquote, h1, h2, h3, h4, h5, h6, td, dd, dt):not(.a11y-root *) { text-align: var(--a11y-align) !important; }
+html.a11y-align-1 { --a11y-align: right; }
+html.a11y-align-2 { --a11y-align: center; }
+html.a11y-align-3 { --a11y-align: left; }
+
+html.a11y-font-1 body :not(.a11y-root *) { font-family: Arial, Helvetica, sans-serif !important; letter-spacing: 0.02em; }
+
+/* ניגודיות: 1 = כהה, 2 = בהיר */
+html.a11y-contrast-1 body :not(.a11y-root, .a11y-root *) {
+  background-color: #000 !important;
+  background-image: none !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-contrast-1 body a:not(.a11y-root *) { color: #ffe600 !important; }
+html.a11y-contrast-1, html.a11y-contrast-1 body { background: #000 !important; }
+html.a11y-contrast-2 body :not(.a11y-root, .a11y-root *) {
+  background-color: #fff !important;
+  background-image: none !important;
+  color: #000 !important;
+  border-color: #000 !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+html.a11y-contrast-2 body a:not(.a11y-root *) { color: #0000cc !important; }
+html.a11y-contrast-2, html.a11y-contrast-2 body { background: #fff !important; }
+
+html.a11y-gray-1 { filter: grayscale(0.6); }
+html.a11y-gray-2 { filter: grayscale(1); }
+
+html.a11y-noimg-1 body img:not(.a11y-root *),
+html.a11y-noimg-1 body video:not(.a11y-root *) { visibility: hidden !important; }
+
+html.a11y-noanim-1 *:not(.a11y-root *),
+html.a11y-noanim-1 *:not(.a11y-root *)::before,
+html.a11y-noanim-1 *:not(.a11y-root *)::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+html.a11y-noanim-1 .marquee { overflow-x: auto; }
+
+html.a11y-links-1 body a:not(.a11y-root *) {
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px !important;
+  background-color: #fff3a0 !important;
+  color: #000 !important;
+  outline: 2px solid #000;
+  outline-offset: 1px;
+}
+html.a11y-headings-1 body :where(h1, h2, h3, h4, h5, h6):not(.a11y-root *) {
+  outline: 3px dashed var(--color-brand);
+  outline-offset: 4px;
+  background-color: #fff3a0 !important;
+  color: #000 !important;
+}

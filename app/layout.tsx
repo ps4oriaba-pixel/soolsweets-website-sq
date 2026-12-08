@@ -5,6 +5,7 @@ import { Assistant, Cormorant_Garamond } from 'next/font/google'
 import { NavigationTracker } from '@/components/navigation-tracker'
 import FloatingWhatsApp from '@/components/floating-whatsapp'
 import WhatsAppConversion from '@/components/whatsapp-conversion'
+import AccessibilityWidget from '@/components/accessibility-widget'
 import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
@@ -68,15 +69,19 @@ function gtag_report_conversion(url) {
 }
 `
 
+// מחיל את העדפות הנגישות השמורות לפני הציור הראשון, כדי למנוע הבהוב
+const a11yInline = `try{var p=JSON.parse(localStorage.getItem('a11yPrefs')||'{}'),c=document.documentElement.classList;for(var k in p){var v=Number(p[k]);if(/^[a-z]+$/.test(k)&&v>0&&v<10)c.add('a11y-'+k+'-'+v)}}catch(e){}`
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
 }>) {
   return (
-    <html lang="he" dir="rtl" className={`${assistant.variable} ${cormorant.variable} bg-background`}>
+    <html lang="he" dir="rtl" suppressHydrationWarning className={`${assistant.variable} ${cormorant.variable} bg-background`}>
       <head>
         <script dangerouslySetInnerHTML={{ __html: gtagInline }} />
+        <script dangerouslySetInnerHTML={{ __html: a11yInline }} />
       </head>
       <body className="antialiased font-sans">
         <Suspense fallback={null}>
@@ -84,6 +89,7 @@ export default function RootLayout({
         </Suspense>
         {children}
         <FloatingWhatsApp />
+        <AccessibilityWidget />
         <WhatsAppConversion />
         <Script src="https://www.googletagmanager.com/gtag/js?id=AW-17408220155" strategy="lazyOnload" />
       </body>

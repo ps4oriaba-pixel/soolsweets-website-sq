@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import LegalPage from '@/components/legal-page'
 import { BUSINESS } from '@/lib/business-info'
+import OpenAccessibilityButton from '@/components/open-accessibility-button'
 
 export const metadata: Metadata = {
   title: 'הצהרת נגישות | SoolSweets',
@@ -13,7 +14,7 @@ export default function AccessibilityPage() {
     <LegalPage
       title="הצהרת נגישות"
       intro="חשוב לי שכל אחד ואחת יוכלו להכיר את העבודות שלי ולפנות אליי בנוחות. אם נתקלתם בקושי – פנו אליי ואשמח לעזור."
-      updated="2 בדצמבר 2026"
+      updated="8 בדצמבר 2026"
     >
       <h2>צריכים עזרה? פנו אליי ישירות</h2>
       <p>
@@ -57,6 +58,18 @@ export default function AccessibilityPage() {
         <li>אנימציית המעבר בין עמודים מתבטלת כשמוגדרת במכשיר העדפה להפחתת תנועה.</li>
         <li>גלריית התמונות המוגדלת נסגרת במקש Esc, ואפשר לעבור בה בין תמונות בעזרת החיצים במקלדת.</li>
       </ul>
+
+      <h2>תפריט נגישות באתר</h2>
+      <p>
+        בכל עמוד באתר יש כפתור נגישות צף (בפינה הימנית התחתונה של המסך). הוא פותח תפריט שמאפשר להתאים את
+        התצוגה: הגדלת טקסט, שינוי גובה שורה ויישור טקסט, גופן קריא, ניגודיות כהה או בהירה, גווני אפור, הסתרת
+        תמונות, השהיית אנימציות, והדגשת קישורים וכותרות. ההגדרות נשמרות במכשיר שלכם בלבד, ואפשר לאפס אותן או
+        להסתיר את הכפתור בכל רגע.
+      </p>
+      <p>התפריט הוא כלי עזר, והוא אינו מחליף נגישות מלאה של האתר עצמו ואינו מהווה הצהרה על עמידה בתקן.</p>
+      <p>
+        <OpenAccessibilityButton />
+      </p>
 
       <h2>מגבלות ידועות</h2>
       <p>האתר לא נבדק בבדיקת נגישות מקצועית ואינו מוצהר כעומד בתקן ישראלי 5568 או בתקן WCAG. מגבלות ידועות:</p>
