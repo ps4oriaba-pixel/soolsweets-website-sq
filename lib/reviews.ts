@@ -9,7 +9,7 @@ export interface Review {
 }
 
 // הקישור לכל הביקורות בגוגל (פרופיל העסק). כשהשדה ריק, הכפתור לא מוצג.
-export const GOOGLE_REVIEWS_URL = 'https://share.google/QVZ6aNXYwZX1snsJJ'
+export const GOOGLE_REVIEWS_URL = 'https://share.google/cShGyqgUQdWXO7ihh'
 
 export const reviews: Review[] = [
   {
