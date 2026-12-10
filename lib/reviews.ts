@@ -9,8 +9,7 @@ export interface Review {
 }
 
 // הקישור לכל הביקורות בגוגל (פרופיל העסק). כשהשדה ריק, הכפתור לא מוצג.
-export const GOOGLE_REVIEWS_URL =
-  'https://www.google.com/search?q=%D7%91%D7%99%D7%A7%D7%95%D7%A8%D7%95%D7%AA%20%D7%A2%D7%9C%20Soolsweets%20%D7%9E%D7%90%D7%A8%D7%96%D7%99%D7%9D%20%D7%9E%D7%AA%D7%95%D7%A7%D7%99%D7%9D%20%D7%95%D7%A2%D7%95%D7%92%D7%95%D7%AA%20%D7%9E%D7%A2%D7%95%D7%A6%D7%91%D7%95%D7%AA'
+export const GOOGLE_REVIEWS_URL = 'https://share.google/M5CYZvNr6FcBFf2rs'
 
 export const reviews: Review[] = [
   {
