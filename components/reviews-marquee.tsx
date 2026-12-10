@@ -19,7 +19,7 @@ export default function ReviewsMarquee() {
   const duration = Math.max(40, count * 7)
 
   return (
-    <section className="py-16 md:py-20" aria-labelledby="reviews-heading">
+    <section className="pt-6 pb-16 md:pb-20" aria-labelledby="reviews-heading">
       <div className="text-center px-6 mb-8 md:mb-10">
         <p className="text-brand font-medium tracking-widest uppercase text-base mb-2">
           ביקורות מגוגל

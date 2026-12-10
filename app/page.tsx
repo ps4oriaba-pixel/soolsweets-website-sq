@@ -188,7 +188,7 @@ export default function HomePage() {
         </section>
 
         {/* Workshop Promo */}
-        <section className="max-w-6xl mx-auto px-6 py-20">
+        <section className="max-w-6xl mx-auto px-6 pt-20 pb-6">
           <div className="bg-card rounded-3xl overflow-hidden flex flex-col md:flex-row items-stretch shadow-md relative">
             <div className="relative h-72 md:h-auto md:w-1/2">
               <FadeImage
