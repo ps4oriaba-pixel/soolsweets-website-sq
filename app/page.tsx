@@ -94,9 +94,11 @@ export default function HomePage() {
                 נפגשים
               </h1>
               <p className="mt-0.5 text-[clamp(0.85rem,4.1vw,1.02rem)] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)] md:mt-2 md:max-w-lg md:text-xl md:font-normal md:leading-relaxed md:text-background/90 md:[text-shadow:none]">
-                יצירות אפייה ביתיות מרהיבות בהתאמה{' '}
-                <br className="hidden md:block" />
-                אישית לכל אירוע
+                יצירות אפייה ביתיות
+                <br className="md:hidden" />{' '}
+                מרהיבות בהתאמה אישית
+                <br className="md:hidden" />{' '}
+                לכל אירוע
               </p>
               <div className="mt-1.5 md:hidden">
                 <WhatsAppButton compact label="הזמינו עכשיו" message={GENERAL_MESSAGE} />
@@ -137,7 +139,7 @@ export default function HomePage() {
         <section id="categories" className="scroll-mt-24 max-w-6xl mx-auto px-6 pt-8 pb-10 md:pt-20 md:pb-10" aria-labelledby="categories-heading">
           <div className="text-center mb-8 md:mb-14">
             <p className="text-brand font-bold tracking-widest uppercase text-2xl md:text-4xl mb-2">
-              הקולקציות שלנו
+              הקולקציות שלי
             </p>
             <h2
               id="categories-heading"
