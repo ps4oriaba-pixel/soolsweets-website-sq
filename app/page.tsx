@@ -93,8 +93,10 @@ export default function HomePage() {
                 <br className="hidden md:block" />
                 נפגשים
               </h1>
-              <p className="mt-0.5 max-w-[78%] text-[1.02rem] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)] md:mt-2 md:max-w-lg md:text-xl md:font-normal md:leading-relaxed md:text-background/90 md:[text-shadow:none]">
-                יצירות אפייה ביתיות מרהיבות בהתאמה<br />אישית לכל אירוע
+              <p className="mt-0.5 text-[clamp(0.85rem,4.1vw,1.02rem)] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)] md:mt-2 md:max-w-lg md:text-xl md:font-normal md:leading-relaxed md:text-background/90 md:[text-shadow:none]">
+                יצירות אפייה ביתיות מרהיבות בהתאמה{' '}
+                <br className="hidden md:block" />
+                אישית לכל אירוע
               </p>
               <div className="mt-1.5 md:hidden">
                 <WhatsAppButton compact label="הזמינו עכשיו" message={GENERAL_MESSAGE} />
