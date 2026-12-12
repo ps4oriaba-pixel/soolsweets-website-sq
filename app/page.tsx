@@ -94,9 +94,9 @@ export default function HomePage() {
                 נפגשים
               </h1>
               <p className="mt-0.5 text-[clamp(0.85rem,4.1vw,1.02rem)] font-bold leading-snug text-[#8A4A42] [text-shadow:0_1px_8px_rgba(255,255,255,0.9),0_0_2px_rgba(255,255,255,0.8)] md:mt-2 md:max-w-lg md:text-xl md:font-normal md:leading-relaxed md:text-background/90 md:[text-shadow:none]">
-                יצירות אפייה ביתיות
+                יצירות אפייה ביתיות מרהיבות
                 <br className="md:hidden" />{' '}
-                מרהיבות בהתאמה אישית
+                בהתאמה אישית
                 <br className="md:hidden" />{' '}
                 לכל אירוע
               </p>
